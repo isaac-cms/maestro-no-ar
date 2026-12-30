@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- O navegador só pode falar com este site. É o que garante que a imagem da câmera não saia daqui. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>Maestro no ar</title>
+  <meta name="description" content="Toque harpa, teremim e bateria mexendo as mãos na frente da câmera, direto no navegador. Também funciona com mouse, toque e teclado.">
+  <meta name="theme-color" content="#4a0d24">
+  <meta property="og:title" content="Maestro no ar">
+  <meta property="og:description" content="Toque música mexendo as mãos na frente da câmera, direto no navegador.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <section class="palco" id="palco" aria-label="Palco">
+      <video id="video" muted playsinline aria-hidden="true"></video>
+      <canvas id="tela" aria-label="Instrumento. Use o mouse, o toque ou as teclas de número para tocar."></canvas>
+      <h1 id="titulo" aria-label="Maestro no ar"></h1>
+
+      <div class="convite" id="convite">
+        <p>Toque harpa, teremim e bateria mexendo as mãos no ar.</p>
+        <div class="convite__botoes">
+          <button type="button" class="cheio" id="com-camera">Tocar com as mãos</button>
+          <button type="button" id="sem-camera">Tocar sem câmera</button>
+        </div>
+        <p class="pequeno">A imagem da câmera fica no seu aparelho. Ela não é gravada nem enviada.</p>
+      </div>
+
+      <p class="nota" id="nota" aria-hidden="true"></p>
+      <p class="aviso" id="aviso" role="status"></p>
+
+      <div class="painel" id="painel" hidden>
+        <fieldset>
+          <legend>Instrumento</legend>
+          <label><input type="radio" name="instrumento" value="harpa" checked><span>Harpa</span></label>
+          <label><input type="radio" name="instrumento" value="teremim"><span>Teremim</span></label>
+          <label><input type="radio" name="instrumento" value="bateria"><span>Bateria</span></label>
+        </fieldset>
+        <label class="campo" id="campo-escala">Escala <select id="escala"></select></label>
+        <label class="campo">Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8"></label>
+        <button type="button" id="camera">Ligar câmera</button>
+        <button type="button" id="gravar">Gravar</button>
+      </div>
+    </section>
+
+    <section class="gravacao" id="gravacao" hidden aria-labelledby="titulo-gravacao">
+      <h2 id="titulo-gravacao" tabindex="-1">Sua gravação</h2>
+      <audio id="audio" controls></audio>
+      <a id="baixar">Baixar o áudio</a>
+    </section>
+
+    <section class="bloco">
+      <h2>Como tocar</h2>
+      <div class="modos">
+        <div><h3>Harpa</h3><p>Passe o dedo indicador pelas cordas. Quanto mais rápido, mais forte.</p></div>
+        <div><h3>Teremim</h3><p>Suba e desça a mão direita para mudar a nota. A esquerda, se aparecer, controla o volume.</p></div>
+        <div><h3>Bateria</h3><p>Leve o dedo até uma peça para bater. Saia e volte para bater de novo.</p></div>
+      </div>
+      <p class="dica">Fique a cerca de um braço da câmera, com luz na frente. No teclado, use os números de 1 a 9 e o 0.</p>
+    </section>
+
+    <section class="bloco bloco--rosa">
+      <h2>O que acontece entre o gesto e o som</h2>
+      <ol class="passos">
+        <li><h3>Ver a mão</h3><p>Um modelo de visão computacional acha 21 pontos em cada mão, a cada imagem da câmera.</p></li>
+        <li><h3>Entender o gesto</h3><p>O programa tira o tremor da ponta do dedo e calcula quais cordas ela atravessou, e com que velocidade.</p></li>
+        <li><h3>Criar o som</h3><p>Nenhum som é gravado antes. A harpa é uma simulação de corda, calculada na hora para cada nota.</p></li>
+      </ol>
+      <p class="credito">O modelo de mãos é o Hand Landmarker, do Google, já treinado e de uso livre. Os gestos, os instrumentos e os sons foram feitos neste projeto.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Projeto de estudo de <a href="https://github.com/isaac-cms">Isaac Cardoso</a></p>
+    <p><a href="https://github.com/isaac-cms/maestro-no-ar">Ver o código</a></p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

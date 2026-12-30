@@ -1,0 +1,86 @@
+@font-face { font-family: Anybody; src: url("fontes/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+
+:root { --vinho: #4a0d24; --fundo: #2c0615; --rosa: #ffd7dc; --coral: #ff5d73; --branco: #fff; --margem: max(5vw, 20px); }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--vinho); color: var(--branco); font: 400 18px/1.5 Anybody, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ol, fieldset { margin: 0; }
+h2, h3 { line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(34px, 5vw, 68px); font-weight: 800; font-stretch: 110%; }
+h3 { font-size: 26px; font-weight: 700; }
+a { color: inherit; text-underline-offset: 4px; }
+button, select { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #ffc857; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.palco { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--fundo); }
+#video, #tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+#video { object-fit: cover; transform: scaleX(-1); opacity: 0; transition: opacity .5s; }
+.palco[data-camera="ligada"] #video { opacity: .5; }
+#tela { touch-action: pan-y; }
+.palco[data-tocando] #tela { touch-action: none; cursor: crosshair; }
+
+h1 { position: absolute; z-index: 1; left: var(--margem); right: var(--margem); top: 8vh; font-size: clamp(64px, min(15.5vw, 25svh), 260px); font-weight: 800; line-height: .82; letter-spacing: -.035em; pointer-events: none; }
+h1 b { display: block; white-space: nowrap; font-weight: inherit; }
+.palco[data-tocando] h1 b { display: inline-block; margin-right: .35em; }
+h1 span { display: inline-block; white-space: pre; font-stretch: calc(100% + var(--forca, 0) * 45%); font-weight: calc(800 + var(--forca, 0) * 100); transition: font-stretch .5s cubic-bezier(.2, 1.6, .4, 1), color .5s; }
+h1 span.soa { color: var(--coral); transition-duration: .04s; }
+.palco[data-tocando] h1 { top: 20px; font-size: 24px; letter-spacing: 0; line-height: 1.2; }
+
+.convite { position: absolute; z-index: 2; left: var(--margem); right: var(--margem); bottom: clamp(28px, 7vh, 80px); max-width: 620px; padding: 28px clamp(20px, 3vw, 34px); border-radius: 18px; background: var(--vinho); }
+.convite p:first-child { font-size: clamp(20px, 2.2vw, 27px); font-weight: 600; line-height: 1.25; }
+.convite__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 16px; }
+.convite button, .painel button { min-height: 52px; padding: 0 24px; border: 2px solid var(--branco); border-radius: 26px; background: none; font-weight: 700; }
+.convite button:hover, .painel button:hover { background: rgb(255 255 255 / .15); }
+.convite .cheio { border-color: var(--coral); background: var(--coral); color: #2a0410; }
+.convite .cheio:hover { background: #ff7c8e; }
+.pequeno { font-size: 16px; color: var(--rosa); }
+
+.nota { position: absolute; z-index: 1; right: var(--margem); top: 14px; font-size: clamp(34px, 5vw, 64px); font-weight: 900; font-stretch: 130%; line-height: 1; pointer-events: none; }
+.aviso { position: absolute; z-index: 3; left: 50%; top: 84px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 14px; background: var(--branco); color: #2a0410; font-weight: 600; }
+.aviso:empty { display: none; }
+
+.painel { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px 20px; width: max-content; max-width: calc(100% - 24px); padding: 10px 14px; border-radius: 34px; background: var(--vinho); }
+.painel fieldset { display: flex; padding: 0; border: 0; }
+.painel legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.painel fieldset span { display: flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 24px; font-weight: 700; cursor: pointer; }
+.painel fieldset input { position: absolute; opacity: 0; }
+.painel fieldset input:checked + span { background: var(--branco); color: var(--vinho); }
+.painel fieldset input:focus-visible + span { outline: 3px solid #ffc857; outline-offset: 2px; }
+.campo { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.campo select { min-height: 44px; padding: 0 10px; border: 1px solid var(--rosa); border-radius: 10px; background: var(--fundo); }
+.campo input { width: 96px; min-height: 44px; accent-color: var(--coral); }
+.painel button { min-height: 48px; padding: 0 18px; white-space: nowrap; }
+#gravar[aria-pressed="true"] { border-color: var(--coral); background: var(--coral); color: #2a0410; }
+
+.gravacao { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 28px var(--margem); background: var(--coral); color: #2a0410; }
+.gravacao h2 { font-size: 28px; }
+.gravacao h2:focus { outline: none; }
+.gravacao audio { flex: 1 1 260px; max-width: 560px; }
+.gravacao a { padding: 10px 0; font-weight: 700; }
+
+.bloco { padding: clamp(64px, 8vw, 120px) var(--margem); }
+.bloco--rosa { background: var(--rosa); color: #2a0410; }
+.modos, .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 56px; margin-top: 44px; padding: 0; list-style: none; }
+.modos p, .passos p { margin-top: 10px; }
+.modos > div:nth-child(1) h3 { color: #ff8b9b; }
+.modos > div:nth-child(2) h3 { color: #ffc857; }
+.modos > div:nth-child(3) h3 { color: #6fd3a4; }
+.dica, .credito { max-width: 44em; margin-top: 44px; }
+.bloco--rosa h2 { max-width: 13em; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px var(--margem); background: var(--fundo); }
+footer a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 1080px) {
+  .painel { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
+}
+@media (max-width: 560px) {
+  h1 { top: 7vh; font-size: 18.6vw; }
+  .painel { gap: 6px 10px; padding: 8px; width: calc(100% - 16px); }
+  .painel fieldset { flex: 1 0 100%; justify-content: space-between; }
+  .painel fieldset span { padding: 0 16px; }
+  .painel button { flex: 1; padding: 0 10px; min-height: 44px; }
+  .campo { font-size: 0; }
+  .campo select { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { h1 span, #video { transition: none; } }
