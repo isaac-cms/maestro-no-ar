@@ -76,6 +76,8 @@ footer a { display: inline-block; padding: 8px 0; }
 }
 @media (max-width: 560px) {
   h1 { top: 7vh; font-size: 18.6vw; }
+  .palco[data-tocando] h1 { font-size: 18px; }
+  .nota { font-size: 26px; font-stretch: 100%; }
   .painel { gap: 6px 10px; padding: 8px; width: calc(100% - 16px); }
   .painel fieldset { flex: 1 0 100%; justify-content: space-between; }
   .painel fieldset span { padding: 0 16px; }
